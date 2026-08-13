@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Falak 💖</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; overflow:hidden;
+  font-family: "Segoe UI", sans-serif;
+  background:linear-gradient(135deg,#ffd6e7,#ffeaf3,#f8d9ff);
+  display:flex;align-items:center;justify-content:center;color:#6d3150;
+}
+.card{
+  width:min(90%,520px); padding:34px 25px; text-align:center;
+  background:rgba(255,255,255,.72); backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.8); border-radius:28px;
+  box-shadow:0 20px 60px rgba(160,70,110,.18); position:relative; z-index:2;
+}
+h1{font-size:42px;margin:5px 0 8px;color:#d94f82}
+h2{font-weight:500;margin:0 0 18px}
+p{font-size:18px;line-height:1.6}
+button{
+  border:0;border-radius:999px;padding:13px 22px;margin:8px;
+  background:#e95c8d;color:white;font-size:16px;cursor:pointer;
+  box-shadow:0 8px 20px rgba(233,92,141,.25);
+}
+#surprise{display:none;margin-top:18px;font-size:18px}
+.heart{position:fixed;bottom:-30px;font-size:22px;animation:float 7s linear infinite;opacity:.75}
+@keyframes float{
+  from{transform:translateY(0) rotate(0deg);opacity:0}
+  15%{opacity:.8} to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.confetti{position:fixed;top:-20px;width:8px;height:14px;animation:fall 3s linear forwards;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.small{font-size:13px;opacity:.7;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div style="font-size:55px">🎂💖🎈</div>
+  <h1>Happy Birthday, Falak! ✨</h1>
+  <h2>To someone really special 💕</h2>
+  <p>
+    Wishing you a day filled with smiles, happiness and all the little
+    moments that make your heart happy. 🌸
+  </p>
+  <p>
+    <b>May this new year of your life be as beautiful and wonderful as you are.</b> 💗
+  </p>
+  <button onclick="showSurprise()">Open Your Surprise 💌</button>
+  <button onclick="confetti()">Celebrate 🎉</button>
+  <div id="surprise">
+    🌷 <b>Falak, you deserve all the happiness in the world!</b><br>
+    Keep smiling, keep shining, and have the most beautiful birthday ever. 💖✨
+  </div>
+  <div class="small">Made specially for Falak 🌙💗</div>
+</div>
+
+<script>
+function showSurprise(){
+  document.getElementById("surprise").style.display="block";
+  confetti();
+}
+function confetti(){
+  const symbols=["💖","💗","✨","🌸","🎉","💕","🎈"];
+  for(let i=0;i<35;i++){
+    const e=document.createElement("div");
+    e.className="confetti";
+    e.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    e.style.left=Math.random()*100+"vw";
+    e.style.fontSize=(14+Math.random()*14)+"px";
+    e.style.animationDelay=Math.random()*1.2+"s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),4500);
+  }
+}
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.textContent=["💗","💕","💖","💘"][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(5+Math.random()*4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),9000);
+},700);
+</script>
+</body>
+</html>
